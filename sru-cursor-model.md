@@ -14,7 +14,7 @@ http://testsru.swissbib.ch/sru/search/defaultdb?query= dc.anywhere = hello world
 ```
 Because of the cursor parameter the sru service adds an additional element into the result which is called **nextCursormark** and contains a random value. [Example query with cursor](http://testsru.swissbib.ch/sru/search/defaultdb?query=+dc.anywhere+%3D+hello+world&operation=searchRetrieve&recordSchema=info%3Asrw%2Fschema%2F1%2Fmarcxml-v1.1-light&maximumRecords=10&startRecord=0&recordPacking=XML&availableDBs=defaultdb&cursor=)
 
-Now the client has to use this value and send it back to server with the next request.
+Now the client has to use this value and send it back to the sru server with the next request.
 
 ```text
 http://testsru.swissbib.ch/sru/search/defaultdb?query=+dc.anywhere+%3D+hello+world&operation=searchRetrieve&recordSchema=info%3Asrw%2Fschema%2F1%2Fmarcxml-v1.1-light&maximumRecords=10&startRecord=0&recordPacking=XML&availableDBs=defaultdb&cursor=AoEpMDIzNTMzMjBY
