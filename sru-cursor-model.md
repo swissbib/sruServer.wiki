@@ -9,15 +9,15 @@ To provide clients the possibility to fetch a huge amount of documents (bulk req
 ## How to use it
 We added an additional query parameter **"cursor="** which indicates and starts the use of cursor mode on the server side
 ```text
-http://testsru.swissbib.ch/sru/search/defaultdb?query= dc.anywhere = hello world&operation=searchRetrieve&recordSchema=info:srw/schema/1/marcxml-v1.1-light&maximumRecords=10&startRecord=0&recordPacking=XML&availableDBs=defaultdb&cursor=
+http://sru.swissbib.ch/sru/search/defaultdb?query= dc.anywhere = hello world&operation=searchRetrieve&recordSchema=info:srw/schema/1/marcxml-v1.1-light&maximumRecords=10&startRecord=0&recordPacking=XML&availableDBs=defaultdb&cursor=
 
 ```
-Because of the cursor parameter the sru service adds an additional element into the result which is called **nextCursormark** and contains a random value. [Example query with cursor](http://testsru.swissbib.ch/sru/search/defaultdb?query=+dc.anywhere+%3D+hello+world&operation=searchRetrieve&recordSchema=info%3Asrw%2Fschema%2F1%2Fmarcxml-v1.1-light&maximumRecords=10&startRecord=0&recordPacking=XML&availableDBs=defaultdb&cursor=)
+Because of the cursor parameter the sru service adds an additional element into the result which is called **nextCursormark** and contains a random value. [Example query with cursor](http://sru.swissbib.ch/sru/search/defaultdb?query=+dc.anywhere+%3D+hello+world&operation=searchRetrieve&recordSchema=info%3Asrw%2Fschema%2F1%2Fmarcxml-v1.1-light&maximumRecords=10&startRecord=0&recordPacking=XML&availableDBs=defaultdb&cursor=)
 
 Now the client has to use this value and send it back to the sru server with the next request.
 
 ```text
-http://testsru.swissbib.ch/sru/search/defaultdb?query=+dc.anywhere+%3D+hello+world&operation=searchRetrieve&recordSchema=info%3Asrw%2Fschema%2F1%2Fmarcxml-v1.1-light&maximumRecords=10&startRecord=0&recordPacking=XML&availableDBs=defaultdb&cursor=AoEpMDIzNTMzMjBY
+http://sru.swissbib.ch/sru/search/defaultdb?query=+dc.anywhere+%3D+hello+world&operation=searchRetrieve&recordSchema=info%3Asrw%2Fschema%2F1%2Fmarcxml-v1.1-light&maximumRecords=10&startRecord=0&recordPacking=XML&availableDBs=defaultdb&cursor=AoEpMDIzNTMzMjBY
 ```
 The iteration over a complete resultset (related to the query) is going to be finished if the returned nextCursormark value is equal to the value sent back with the previous request.
 
